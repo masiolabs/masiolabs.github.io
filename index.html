@@ -18,7 +18,12 @@
     font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   img { display: block; width: min(420px, 82vw); height: auto; margin: 0 auto; }
-  p { margin-top: 28px; font-size: clamp(16px, 3vw, 20px); letter-spacing: .06em; }
+  .spinner { width: 28px; height: 28px; margin: 36px auto 0; border-radius: 50%;
+    border: 3px solid currentColor; border-right-color: transparent; opacity: .9;
+    animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (prefers-color-scheme: light) { body { background: var(--paper); color: #6F6D80; } }
 </style>
 </head>
@@ -28,7 +33,7 @@
       <source srcset="/masiolabs-lockup-light.svg" media="(prefers-color-scheme: light)">
       <img src="/masiolabs-lockup-dark.svg" alt="Masio Labs">
     </picture>
-    <p>Coming soon</p>
+    <div class="spinner" role="status"><span class="sr">Coming soon</span></div>
   </main>
 </body>
 </html>
